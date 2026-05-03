@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Freaky Fast Towing – Hutto, TX</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --black: #0a0a0a;
+      --yellow: #FFD000;
+      --orange: #FF6B00;
+      --white: #F5F0E8;
+      --gray: #1a1a1a;
+      --mid: #2a2a2a;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Barlow', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      padding: 2rem;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 40%, rgba(255,208,0,0.12) 0%, transparent 70%),
+        repeating-linear-gradient(
+          0deg,
+          transparent,
+          transparent 60px,
+          rgba(255,208,0,0.03) 60px,
+          rgba(255,208,0,0.03) 61px
+        ),
+        repeating-linear-gradient(
+          90deg,
+          transparent,
+          transparent 60px,
+          rgba(255,208,0,0.03) 60px,
+          rgba(255,208,0,0.03) 61px
+        );
+    }
+
+    .lightning {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .lightning::before, .lightning::after {
+      content: '⚡';
+      position: absolute;
+      font-size: 8rem;
+      opacity: 0.06;
+      animation: drift 8s ease-in-out infinite alternate;
+    }
+    .lightning::before { top: 10%; left: 5%; animation-delay: 0s; }
+    .lightning::after { bottom: 15%; right: 5%; animation-delay: -4s; }
+
+    @keyframes drift {
+      from { transform: translateY(0) rotate(-10deg); }
+      to { transform: translateY(20px) rotate(10deg); }
+    }
+
+    .hero-badge {
+      background: var(--yellow);
+      color: var(--black);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 0.4rem 1.2rem;
+      border-radius: 2px;
+      margin-bottom: 1.5rem;
+      position: relative;
+      z-index: 1;
+      animation: slideDown 0.6s ease both;
+    }
+
+    .hero-title {
+      font-family: 'Bebas Neue', cursive;
+      font-size: clamp(5rem, 15vw, 12rem);
+      line-height: 0.9;
+      letter-spacing: 0.02em;
+      position: relative;
+      z-index: 1;
+      animation: slideDown 0.7s ease both;
+    }
+
+    .hero-title span {
+      color: var(--yellow);
+      display: block;
+    }
+
+    .hero-sub {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(1.1rem, 3vw, 1.6rem);
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(245,240,232,0.7);
+      margin-top: 1rem;
+      position: relative;
+      z-index: 1;
+      animation: slideDown 0.8s ease both;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2.5rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      position: relative;
+      z-index: 1;
+      animation: slideDown 1s ease both;
+    }
+
+    .btn-primary {
+      background: var(--yellow);
+      color: var(--black);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.9rem 2.2rem;
+      border: none;
+      border-radius: 3px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: var(--orange); transform: translateY(-2px); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.9rem 2.2rem;
+      border: 2px solid rgba(245,240,232,0.4);
+      border-radius: 3px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s, transform 0.15s;
+      display: inline-block;
+    }
+    .btn-outline:hover { border-color: var(--yellow); color: var(--yellow); transform: translateY(-2px); }
+
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      color: rgba(245,240,232,0.35);
+      text-transform: uppercase;
+      animation: bounce 2s infinite;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(6px); }
+    }
+
+    /* ── STATS BAR ── */
+    .stats-bar {
+      background: var(--yellow);
+      padding: 1.2rem 2rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .stat {
+      text-align: center;
+    }
+
+    .stat-num {
+      font-family: 'Bebas Neue', cursive;
+      font-size: 2.2rem;
+      color: var(--black);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 600;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(10,10,10,0.65);
+    }
+
+    .stat-divider {
+      width: 1px;
+      height: 2.5rem;
+      background: rgba(10,10,10,0.2);
+    }
+
+    /* ── SECTION SHARED ── */
+    section { padding: 5rem 2rem; }
+
+    .section-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--yellow);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-family: 'Bebas Neue', cursive;
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      line-height: 1;
+      margin-bottom: 1.5rem;
+    }
+
+    .container { max-width: 1200px; margin: 0 auto; }
+
+    /* ── SERVICES ── */
+    .services { background: var(--gray); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5px;
+      margin-top: 3rem;
+      border: 1.5px solid var(--mid);
+    }
+
+    .service-card {
+      background: var(--black);
+      padding: 2.5rem 2rem;
+      border: 1.5px solid var(--mid);
+      transition: background 0.2s, border-color 0.2s;
+      cursor: default;
+    }
+
+    .service-card:hover {
+      background: var(--mid);
+      border-color: var(--yellow);
+    }
+
+    .service-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .service-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 1.3rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    .service-desc {
+      font-size: 0.92rem;
+      color: rgba(245,240,232,0.55);
+      line-height: 1.6;
+    }
+
+    /* ── WHY US ── */
+    .why { background: var(--black); }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      margin-top: 1rem;
+    }
+
+    @media (max-width: 768px) {
+      .why-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .stat-divider { display: none; }
+    }
+
+    .why-points { list-style: none; display: flex; flex-direction: column; gap: 1.2rem; }
+
+    .why-point {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1.2rem;
+      border-left: 3px solid var(--yellow);
+      background: var(--gray);
+    }
+
+    .why-point-icon {
+      font-size: 1.4rem;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+
+    .why-point-text strong {
+      display: block;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 0.2rem;
+    }
+
+    .why-point-text span {
+      font-size: 0.88rem;
+      color: rgba(245,240,232,0.55);
+    }
+
+    .why-quote-block {
+      background: var(--gray);
+      border: 1.5px solid var(--mid);
+      padding: 2.5rem;
+      position: relative;
+    }
+
+    .why-quote-block::before {
+      content: '"';
+      font-family: 'Bebas Neue', cursive;
+      font-size: 8rem;
+      color: var(--yellow);
+      opacity: 0.15;
+      position: absolute;
+      top: -1rem;
+      left: 1rem;
+      line-height: 1;
+    }
+
+    .why-quote-text {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      line-height: 1.5;
+      margin-bottom: 1.2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .why-quote-author {
+      font-size: 0.85rem;
+      color: var(--yellow);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+    }
+
+    /* ── REVIEWS ── */
+    .reviews { background: var(--gray); }
+
+    .stars {
+      color: var(--yellow);
+      font-size: 1rem;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.6rem;
+    }
+
+    .reviews-intro {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .reviews-rating {
+      font-family: 'Bebas Neue', cursive;
+      font-size: 5rem;
+      color: var(--yellow);
+      line-height: 1;
+    }
+
+    .reviews-meta {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1rem;
+      color: rgba(245,240,232,0.6);
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .review-card {
+      background: var(--black);
+      border: 1.5px solid var(--mid);
+      padding: 1.8rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .review-card:hover {
+      border-color: var(--yellow);
+      transform: translateY(-3px);
+    }
+
+    .review-card.featured {
+      border-color: var(--yellow);
+      background: var(--gray);
+    }
+
+    .review-text {
+      font-size: 0.93rem;
+      line-height: 1.65;
+      color: rgba(245,240,232,0.8);
+      margin-bottom: 1.2rem;
+    }
+
+    .review-author {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--yellow);
+    }
+
+    .review-time {
+      font-size: 0.75rem;
+      color: rgba(245,240,232,0.3);
+      margin-top: 0.2rem;
+    }
+
+    /* ── CTA BAND ── */
+    .cta-band {
+      background: var(--yellow);
+      padding: 4rem 2rem;
+      text-align: center;
+    }
+
+    .cta-band .section-label { color: rgba(10,10,10,0.5); }
+
+    .cta-band .section-title { color: var(--black); }
+
+    .cta-band .section-title span { color: var(--orange); }
+
+    .cta-phone {
+      font-family: 'Bebas Neue', cursive;
+      font-size: clamp(2.5rem, 8vw, 5rem);
+      color: var(--black);
+      letter-spacing: 0.05em;
+      margin: 1rem 0;
+      display: block;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .cta-phone:hover { color: var(--orange); }
+
+    .cta-note {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1rem;
+      color: rgba(10,10,10,0.6);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--black);
+      border-top: 1.5px solid var(--mid);
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+
+    .footer-logo {
+      font-family: 'Bebas Neue', cursive;
+      font-size: 2.5rem;
+      color: var(--yellow);
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-tagline {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(245,240,232,0.35);
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+
+    .footer-links a {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(245,240,232,0.45);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--yellow); }
+
+    .footer-copy {
+      font-size: 0.78rem;
+      color: rgba(245,240,232,0.2);
+    }
+
+    /* ── AREA ── */
+    .area { background: var(--black); text-align: center; }
+    .area-text {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.1rem;
+      color: rgba(245,240,232,0.5);
+      max-width: 600px;
+      margin: 1rem auto 0;
+      letter-spacing: 0.03em;
+    }
+    .area-tags {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.6rem;
+      margin-top: 2rem;
+    }
+    .area-tag {
+      background: var(--gray);
+      border: 1px solid var(--mid);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(245,240,232,0.55);
+      padding: 0.4rem 0.9rem;
+      border-radius: 2px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="lightning"></div>
+    <div class="hero-badge">⚡ Hutto, Texas · Available Now</div>
+    <h1 class="hero-title">
+      Freaky<span>Fast</span>Towing
+    </h1>
+    <p class="hero-sub">Towing &amp; Roadside Assistance · 24/7</p>
+    <div class="hero-cta">
+      <a href="tel:+15128838586" class="btn-primary">📞 Call Now</a>
+      <a href="#reviews" class="btn-outline">Read Reviews</a>
+    </div>
+    <div class="scroll-hint">↓ Scroll</div>
+  </section>
+
+  <!-- STATS BAR -->
+  <div class="stats-bar">
+    <div class="stat">
+      <div class="stat-num">5★</div>
+      <div class="stat-label">Google Rating</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat">
+      <div class="stat-num">70+</div>
+      <div class="stat-label">5-Star Reviews</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat">
+      <div class="stat-num">&lt;30</div>
+      <div class="stat-label">Min. Avg. Response</div>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat">
+      <div class="stat-num">24/7</div>
+      <div class="stat-label">Always Available</div>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section class="services">
+    <div class="container">
+      <div class="section-label">What We Do</div>
+      <h2 class="section-title">Our Services</h2>
+      <div class="services-grid">
+        <div class="service-card">
+          <span class="service-icon">🚗</span>
+          <div class="service-name">Vehicle Towing</div>
+          <p class="service-desc">Fast, safe towing to any destination of your choice. We send photos when your vehicle arrives.</p>
+        </div>
+        <div class="service-card">
+          <span class="service-icon">🔓</span>
+          <div class="service-name">Car Unlocking</div>
+          <p class="service-desc">Locked out? We'll get you back in your vehicle quickly — no damage, no drama.</p>
+        </div>
+        <div class="service-card">
+          <span class="service-icon">🔧</span>
+          <div class="service-name">Roadside Assistance</div>
+          <p class="service-desc">Flat tires, dead batteries, breakdowns — we handle it all on the spot when possible.</p>
+        </div>
+        <div class="service-card">
+          <span class="service-icon">🚚</span>
+          <div class="service-name">Classic &amp; Special Vehicles</div>
+          <p class="service-desc">We handle your classics and specialty vehicles with the extra care they deserve.</p>
+        </div>
+        <div class="service-card">
+          <span class="service-icon">📦</span>
+          <div class="service-name">Moving Assistance</div>
+          <p class="service-desc">Need a vehicle moved on move-out day? We've helped customers in a pinch last minute.</p>
+        </div>
+        <div class="service-card">
+          <span class="service-icon">📸</span>
+          <div class="service-name">Photo Documentation</div>
+          <p class="service-desc">We photograph your vehicle from all 4 sides at drop-off — your peace of mind is priority.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY FREAKY FAST -->
+  <section class="why">
+    <div class="container">
+      <div class="why-grid">
+        <div>
+          <div class="section-label">Why Choose Us</div>
+          <h2 class="section-title">Country's Got<br/>Your Back</h2>
+          <ul class="why-points">
+            <li class="why-point">
+              <span class="why-point-icon">⚡</span>
+              <div class="why-point-text">
+                <strong>Lightning Fast Response</strong>
+                <span>Customers consistently report arrival in under 30 minutes. The name isn't a gimmick.</span>
+              </div>
+            </li>
+            <li class="why-point">
+              <span class="why-point-icon">💰</span>
+              <div class="why-point-text">
+                <strong>Fair, Honest Pricing</strong>
+                <span>Consistently rated more affordable than the competition — no surprise fees.</span>
+              </div>
+            </li>
+            <li class="why-point">
+              <span class="why-point-icon">🤝</span>
+              <div class="why-point-text">
+                <strong>Professional &amp; Personal</strong>
+                <span>Owner-operated by "Country" — a true professional who genuinely cares about people.</span>
+              </div>
+            </li>
+            <li class="why-point">
+              <span class="why-point-icon">🔒</span>
+              <div class="why-point-text">
+                <strong>State-of-the-Art Equipment</strong>
+                <span>Modern tow truck with top safety features — your vehicle is in safe hands.</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="why-quote-block">
+          <p class="why-quote-text">"I called and it was like they just appeared out of nowhere… super fast and very reasonable."</p>
+          <div class="why-quote-author">⭐⭐⭐⭐⭐ — Google Review</div>
+          <br/><br/>
+          <p class="why-quote-text">"He sends photos on all 4 sides when my auto is at its destination. Reliable and upbeat."</p>
+          <div class="why-quote-author">⭐⭐⭐⭐⭐ — Google Review</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="reviews" id="reviews">
+    <div class="container">
+      <div class="section-label">What People Are Saying</div>
+      <h2 class="section-title">Real Reviews.<br/>Real Customers.</h2>
+
+      <div class="reviews-intro">
+        <div class="reviews-rating">5.0</div>
+        <div>
+          <div class="stars">★★★★★</div>
+          <div class="reviews-meta">70+ Google Reviews · Hutto, TX</div>
+          <div class="reviews-meta">Recommended by local mechanics &amp; shops</div>
+        </div>
+      </div>
+
+      <div class="reviews-grid">
+
+        <div class="review-card featured">
+          <div class="stars">★★★★★</div>
+          <p class="review-text">"Freaky Fast isn't just a name — it 100% expresses the quality of service provided!! Fast and efficient, 10 out of 10 RECOMMEND!!"</p>
+          <div class="review-author">Google Reviewer</div>
+          <div class="review-time">2 months ago</div>
+        </div>
+
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p class="review-text">"I was stuck! My car had just stopped on me and I called Freaky Fast Towing — man, when I tell you they just appeared out of nowhere. Super fast and very reasonable."</p>
+          <div class="review-author">Google Reviewer</div>
+          <div class="review-time">2 months ago</div>
+        </div>
+
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p class="review-text">"Country is one of the nicest guys I have met. He was quick and professional. His rate is fair."</p>
+          <div class="review-author">Google Reviewer</div>
+          <div class="review-time">4 months ago</div>
+        </div>
+
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p class="review-text">"Freaky Fast Towing really lives up to the name — and then some! They got to me super fast, had great customer service, and their pricing was unbeatable."</p>
+          <div class="review-author">Google Reviewer</div>
+          <div class="review-time">6 months ago</div>
+        </div>
+
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p class="review-text">"He sends photos on all 4 sides when my auto is at its destination. Quick response, courteous, reliable and upbeat. Freaky Fast is who I call when I need towing."</p>
+          <div class="review-author">Google Reviewer</div>
+          <div class="review-time">6 months ago</div>
+        </div>
+
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p class="review-text">"Country is a very nice man. He was on time, quick and very dependable. He cares about the people. I couldn't ask for a better tow truck driver."</p>
+          <div class="review-author">Google Reviewer</div>
+          <div class="review-time">5 months ago</div>
+        </div>
+
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p class="review-text">"I had such a great experience. I was super stressed when my car broke down, but they made the whole situation so much easier. They showed up exactly when they said they would."</p>
+          <div class="review-author">Google Reviewer</div>
+          <div class="review-time">2 months ago</div>
+        </div>
+
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p class="review-text">"From the time I called to completion of service was less than an hour! Friendly, quick, and kind. Country was great."</p>
+          <div class="review-author">Google Reviewer</div>
+          <div class="review-time">6 months ago</div>
+        </div>
+
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p class="review-text">"I called several companies and Freaky Fast was quite a bit more reasonably priced. The driver was pleasant and knowledgeable. I will call them first next time."</p>
+          <div class="review-author">Google Reviewer</div>
+          <div class="review-time">6 months ago</div>
+        </div>
+
+        <div class="review-card featured">
+          <div class="stars">★★★★★</div>
+          <p class="review-text">"Five star service! I've used them twice now, and the service has been consistently exceptional and professional!!!"</p>
+          <div class="review-author">Google Reviewer</div>
+          <div class="review-time">11 months ago</div>
+        </div>
+
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p class="review-text">"Freaky Fast Towing really saved us! We hit a rock in the road and had a blowout. Country answered our call and got there in no time."</p>
+          <div class="review-author">Google Reviewer</div>
+          <div class="review-time">A year ago</div>
+        </div>
+
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p class="review-text">"Country was a cool guy to talk to and a true professional — had me hooked up in no time, delivered my truck to its destination, and took pictures for me. Easy 5 stars."</p>
+          <div class="review-author">Google Reviewer</div>
+          <div class="review-time">A year ago</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICE AREA -->
+  <section class="area">
+    <div class="container">
+      <div class="section-label">Where We Roll</div>
+      <h2 class="section-title">Service Area</h2>
+      <p class="area-text">Based in Hutto, TX — serving the greater Austin area and surrounding communities.</p>
+      <div class="area-tags">
+        <span class="area-tag">Hutto</span>
+        <span class="area-tag">Round Rock</span>
+        <span class="area-tag">Georgetown</span>
+        <span class="area-tag">Pflugerville</span>
+        <span class="area-tag">Cedar Park</span>
+        <span class="area-tag">Taylor</span>
+        <span class="area-tag">Austin</span>
+        <span class="area-tag">Leander</span>
+        <span class="area-tag">Manor</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <section class="cta-band">
+    <div class="container">
+      <div class="section-label">Get Help Now</div>
+      <h2 class="section-title">Stuck? <span>We're On The Way.</span></h2>
+      <a href="tel:+15128838586" class="cta-phone">📞 (512) 883-8586</a>
+      <p class="cta-note">24/7 Emergency Towing · Hutto, Texas</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Freaky Fast Towing</div>
+    <div class="footer-tagline">Hutto, Texas · Towing &amp; Roadside Assistance</div>
+    <nav class="footer-links">
+      <a href="#reviews">Reviews</a>
+      <a href="#services">Services</a>
+      <a href="tel:+15128838586">Call Now</a>
+    </nav>
+    <div class="footer-copy">© 2025 Freaky Fast Towing. All rights reserved.</div>
+  </footer>
+
+</body>
+</html>
